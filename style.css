@@ -1,0 +1,377 @@
+/* ---------- Theme colours ---------- */
+:root {
+  --bg: #f3f5f9;
+  --surface: #ffffff;
+  --text: #1c2333;
+  --muted: #5b6477;
+  --border: #d5dae5;
+  --primary: #3b4cca;
+  --primary-hover: #2d3ba6;
+  --on-primary: #ffffff;
+  --income: #137a3f;
+  --expense: #c0262d;
+}
+
+/* Dark mode only needs to override the variables */
+body.dark {
+  --bg: #12151d;
+  --surface: #1c212c;
+  --text: #e8ebf2;
+  --muted: #a3adc2;
+  --border: #343c4e;
+  --primary: #94a1ff;
+  --primary-hover: #b0baff;
+  --on-primary: #12151d;
+  --income: #4fd18b;
+  --expense: #ff8085;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Keeps the hidden attribute working even when a class sets display */
+[hidden] {
+  display: none !important;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+ul {
+  list-style: none;
+}
+
+h2 {
+  font-size: 1.15rem;
+  margin-bottom: 0.75rem;
+}
+
+h3 {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+a {
+  color: var(--primary);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Header and footer ---------- */
+.site-header,
+.layout,
+.site-footer {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.site-header h1 {
+  font-size: clamp(1.3rem, 4vw, 1.9rem);
+}
+
+.site-footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* ---------- Layout: mobile first, one column ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.summary {
+  display: grid;
+  gap: 1rem;
+}
+
+.card,
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.amount {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.card .amount {
+  font-size: 1.6rem;
+}
+
+.income {
+  color: var(--income);
+}
+
+.expense {
+  color: var(--expense);
+}
+
+/* ---------- Form ---------- */
+#transaction-form {
+  display: grid;
+  gap: 0.5rem 0.75rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+input,
+select {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.65rem;
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+input[aria-invalid="true"],
+select[aria-invalid="true"] {
+  border-color: var(--expense);
+}
+
+.error {
+  color: var(--expense);
+  min-height: 1.2rem;
+}
+
+.actions,
+.row-actions,
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--on-primary);
+  background: var(--primary);
+  border: 1px solid var(--primary);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--primary-hover);
+}
+
+.btn-ghost {
+  color: var(--primary);
+  background: transparent;
+}
+
+.btn-danger {
+  color: var(--expense);
+  background: transparent;
+  border-color: var(--expense);
+}
+
+.btn-ghost:hover,
+.btn-danger:hover {
+  color: var(--surface);
+}
+
+.btn-ghost:hover {
+  background: var(--primary);
+}
+
+.btn-danger:hover {
+  background: var(--expense);
+}
+
+.btn-small {
+  min-height: 2.25rem;
+  padding: 0.25rem 0.7rem;
+  font-size: 0.85rem;
+}
+
+.btn:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* ---------- Transaction list ---------- */
+.panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.panel-head h2 {
+  margin: 0;
+}
+
+.tools select {
+  width: auto;
+}
+
+.transaction-list {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.transaction {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-left: 6px solid;
+  border-radius: 8px;
+}
+
+.transaction.is-income {
+  border-left-color: var(--income);
+}
+
+.transaction.is-expense {
+  border-left-color: var(--expense);
+}
+
+.info {
+  flex: 1 1 10rem;
+  min-width: 0;
+}
+
+.title {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.meta,
+.empty,
+.credit {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.empty {
+  text-align: center;
+  padding: 1.5rem 0.5rem;
+}
+
+/* ---------- Chart ---------- */
+.chart {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.chart-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.9rem;
+}
+
+.bar {
+  height: 0.6rem;
+  background: var(--border);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background: var(--expense);
+}
+
+/* ---------- Currency ---------- */
+.converted {
+  margin: 0.75rem 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+/* ---------- Tablet ---------- */
+@media (min-width: 600px) {
+  .summary {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  #transaction-form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .actions {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------- Laptop and desktop ---------- */
+@media (min-width: 960px) {
+  .layout {
+    grid-template-columns: 340px minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .summary {
+    grid-column: 1 / -1;
+  }
+
+  #transaction-form {
+    grid-template-columns: 1fr;
+  }
+
+  .form-panel {
+    grid-column: 1;
+    grid-row: 2 / span 3;
+  }
+
+  .layout > .panel:not(.form-panel) {
+    grid-column: 2;
+  }
+}
